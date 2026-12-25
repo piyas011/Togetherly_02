@@ -42,7 +42,7 @@ const ProfileDropdown = () => {
         <div className="flex h-11 w-28 items-center justify-center">
           <LoaderCircle
             size={23}
-            className="animate-spin text-[#228B45] dark:text-[#22A052]"
+            className="animate-spin text-[#3D7656] dark:text-[#22A052]"
           />
         </div>
       ) : user ? (
@@ -54,12 +54,12 @@ const ProfileDropdown = () => {
               render={
                 <Button
                   variant="ghost"
-                  className="group size-11 rounded-full p-0 transition-all duration-300 hover:scale-105 hover:bg-[#F0FDF4] focus-visible:ring-2 focus-visible:ring-[#228B45] focus-visible:ring-offset-2 dark:hover:bg-[#22A052]/10"
+                  className="group size-11 rounded-full p-0 transition-all duration-300 hover:scale-105 hover:bg-[#F0EEE6] focus-visible:ring-2 focus-visible:ring-[#3D7656] focus-visible:ring-offset-2 dark:hover:bg-[#22A052]/10"
                 >
-                  <Avatar className="size-10 border-2 border-transparent shadow-sm transition-all duration-300 group-hover:border-[#228B45] group-hover:shadow-[0_0_0_3px_rgba(34,139,69,0.12)] dark:group-hover:border-[#22A052]">
+                  <Avatar className="size-10 border-2 border-transparent shadow-sm transition-all duration-300 group-hover:border-[#3D7656] group-hover:shadow-[0_0_0_3px_rgba(34,139,69,0.12)] dark:group-hover:border-[#22A052]">
                     <AvatarImage src={user.image || ""} alt={user.name} />
 
-                    <AvatarFallback className="bg-[#F0FDF4] text-sm font-bold text-[#228B45] transition-colors duration-300 group-hover:bg-[#228B45] group-hover:text-white dark:bg-[#14532D] dark:text-[#86EFAC] dark:group-hover:bg-[#22A052] dark:group-hover:text-white">
+                    <AvatarFallback className="bg-[#F0EEE6] text-sm font-bold text-[#3D7656] transition-colors duration-300 group-hover:bg-[#3D7656] group-hover:text-white dark:bg-[#14532D] dark:text-[#86EFAC] dark:group-hover:bg-[#22A052] dark:group-hover:text-white">
                       {user.name.slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
@@ -70,15 +70,15 @@ const ProfileDropdown = () => {
             <DropdownMenuContent
               align="end"
               sideOffset={10}
-              className="w-60 rounded-xl border border-gray-200 bg-white p-2 shadow-xl dark:border-gray-700 dark:bg-[#1F2937]"
+              className="w-60 rounded-xl border border-[#E5E2D8] bg-[#FFFEF9] p-2 shadow-xl dark:border-gray-700 dark:bg-[#1F2937]"
             >
               <DropdownMenuGroup>
                 <DropdownMenuLabel className="px-3 py-2">
-                  <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                  <p className="text-sm font-semibold text-[#252820] dark:text-white">
                     {user.name}
                   </p>
 
-                  <p className="truncate text-xs font-normal text-gray-500 dark:text-gray-400">
+                  <p className="truncate text-xs font-normal text-[#73766D] dark:text-gray-400">
                     {user.email}
                   </p>
                 </DropdownMenuLabel>
@@ -151,7 +151,7 @@ const ProfileDropdown = () => {
           <Button
             variant="destructive"
             onClick={handleLogout}
-            className="h-10 rounded-full border-red-200 bg-white px-5 text-sm font-semibold text-red-600 shadow-sm transition-all duration-300 hover:border-red-500 hover:bg-red-50 hover:text-red-700 dark:border-red-900 dark:bg-[#1F2937] dark:text-red-400 dark:hover:border-red-500 dark:hover:bg-red-500/10 dark:hover:text-red-400"
+            className="h-10 rounded-full border-red-200 bg-[#FFFEF9] px-5 text-sm font-semibold text-red-600 shadow-sm transition-all duration-300 hover:border-red-500 hover:bg-red-50 hover:text-red-700 dark:border-red-900 dark:bg-[#1F2937] dark:text-red-400 dark:hover:border-red-500 dark:hover:bg-red-500/10 dark:hover:text-red-400"
           >
             <LogOut size={17} strokeWidth={2} />
             Log Out
@@ -163,7 +163,7 @@ const ProfileDropdown = () => {
           {/* Login Button */}
           <Link
             href="/login"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-5 text-sm font-semibold text-[#111827] shadow-sm transition-all duration-300 hover:border-[#228B45] hover:bg-[#F0FDF4] hover:text-[#228B45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#228B45] focus-visible:ring-offset-2 dark:border-[#374151] dark:bg-[#1F2937] dark:text-[#F9FAFB] dark:hover:border-[#22A052] dark:hover:bg-[#22A052]/10 dark:hover:text-[#22A052]"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#E5E2D8] bg-[#FFFEF9] px-5 text-sm font-semibold text-[#252820] shadow-sm transition-all duration-300 hover:border-[#3D7656] hover:bg-[#F0EEE6] hover:text-[#3D7656] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7656] focus-visible:ring-offset-2 dark:border-[#374151] dark:bg-[#1F2937] dark:text-[#F9FAFB] dark:hover:border-[#22A052] dark:hover:bg-[#22A052]/10 dark:hover:text-[#22A052]"
           >
             <LogIn size={17} aria-hidden="true" />
             <span>Login</span>
@@ -172,7 +172,7 @@ const ProfileDropdown = () => {
           {/* Sign Up Button */}
           <Link
             href="/signup"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#228B45] px-5 text-sm font-semibold text-white shadow-md shadow-[#228B45]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1b7137] hover:shadow-lg hover:shadow-[#228B45]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#228B45] focus-visible:ring-offset-2 dark:bg-[#22A052] dark:hover:bg-[#1c8b46]"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#3D7656] px-5 text-sm font-semibold text-white shadow-md shadow-[#3D7656]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#315F45] hover:shadow-lg hover:shadow-[#3D7656]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7656] focus-visible:ring-offset-2 dark:bg-[#22A052] dark:hover:bg-[#1c8b46]"
           >
             <UserPlus size={17} aria-hidden="true" />
             <span>Sign Up</span>

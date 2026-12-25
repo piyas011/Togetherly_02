@@ -41,7 +41,7 @@ export default function SocialLoginButtons() {
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full gap-3 border-gray-200 bg-white text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:bg-[#111827] dark:text-gray-200 dark:hover:bg-gray-700"
+        className="h-11 w-full gap-3 border-[#E5E2D8] bg-[#FFFEF9] text-[#252820] hover:bg-[#F0EEE6] dark:border-gray-600 dark:bg-[#111827] dark:text-gray-200 dark:hover:bg-gray-700"
         disabled={loading !== null}
         onClick={() => handleSocialLogin("google")}
       >
@@ -52,7 +52,7 @@ export default function SocialLoginButtons() {
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full gap-3 border-gray-200 bg-white text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:bg-[#111827] dark:text-gray-200 dark:hover:bg-gray-700"
+        className="h-11 w-full gap-3 border-[#E5E2D8] bg-[#FFFEF9] text-[#252820] hover:bg-[#F0EEE6] dark:border-gray-600 dark:bg-[#111827] dark:text-gray-200 dark:hover:bg-gray-700"
         disabled={loading !== null}
         onClick={() => handleSocialLogin("facebook")}
       >
@@ -63,7 +63,7 @@ export default function SocialLoginButtons() {
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full gap-3 border-gray-200 bg-white text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:bg-[#111827] dark:text-gray-200 dark:hover:bg-gray-700"
+        className="h-11 w-full gap-3 border-[#E5E2D8] bg-[#FFFEF9] text-[#252820] hover:bg-[#F0EEE6] dark:border-gray-600 dark:bg-[#111827] dark:text-gray-200 dark:hover:bg-gray-700"
         disabled={loading !== null}
         onClick={() => handleSocialLogin("github")}
       >

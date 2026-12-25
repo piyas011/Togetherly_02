@@ -56,10 +56,10 @@ export default function LoginForm() {
 
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-gray-200 dark:border-gray-700" />
+          <span className="w-full border-t border-[#E5E2D8] dark:border-gray-700" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-[#F9FAFB] px-3 text-gray-400 dark:bg-[#1F2937]">
+          <span className="bg-[#FFFEF9] px-3 text-gray-400 dark:bg-[#1F2937]">
             Or continue with email
           </span>
         </div>
@@ -75,7 +75,7 @@ export default function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="h-11 bg-white dark:bg-[#111827]"
+            className="h-11 bg-[#FFFEF9] dark:bg-[#111827]"
           />
         </div>
 
@@ -84,7 +84,7 @@ export default function LoginForm() {
             <Label htmlFor="password">Password</Label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-[#228B45] hover:underline dark:text-[#22A052]"
+              className="text-xs font-medium text-[#3D7656] hover:underline dark:text-[#22A052]"
             >
               Forgot password?
             </Link>
@@ -98,7 +98,7 @@ export default function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="h-11 bg-white pr-11 dark:bg-[#111827]"
+              className="h-11 bg-[#FFFEF9] pr-11 dark:bg-[#111827]"
             />
 
             <button
@@ -116,7 +116,7 @@ export default function LoginForm() {
           <Checkbox id="remember" />
           <Label
             htmlFor="remember"
-            className="cursor-pointer text-sm font-normal text-gray-500 dark:text-gray-400"
+            className="cursor-pointer text-sm font-normal text-[#73766D] dark:text-gray-400"
           >
             Remember me
           </Label>
@@ -125,7 +125,7 @@ export default function LoginForm() {
         <Button
           type="submit"
           disabled={loading}
-          className="h-11 w-full bg-[#228B45] font-semibold text-white hover:bg-[#1b7037] dark:bg-[#22A052] dark:hover:bg-[#198943]"
+          className="h-11 w-full bg-[#3D7656] font-semibold text-white hover:bg-[#315F45] dark:bg-[#22A052] dark:hover:bg-[#198943]"
         >
           {loading ? (
             <>

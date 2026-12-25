@@ -4,7 +4,7 @@ import Link from "next/link";
 const Logo = () => {
   return (
     <div className="flex items-center justify-center">
-      <Link href="/" aria-label="Togetherly home" className="group flex shrink-0 items-center gap-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#228B45]">
+      <Link href="/" aria-label="Togetherly home" className="group flex shrink-0 items-center gap-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D7656]">
         <Image
           src="/images/logo/togetherlyLoge.png"
           alt="Togetherly Logo"
@@ -15,8 +15,8 @@ const Logo = () => {
         />
 
         <span className="text-xl font-extrabold tracking-tight sm:text-2xl">
-          <span className="text-gray-900 dark:text-gray-50">Together</span>
-          <span className="text-[#228B45]">ly.</span>
+          <span className="text-[#252820] dark:text-gray-50">Together</span>
+          <span className="text-[#3D7656]">ly.</span>
         </span>
       </Link>
     </div>
