@@ -1,5 +1,7 @@
+import UpcomingEventsContent from "@/components/upcoming-events/UpcomingEventsContent";
+
 const UpcomingEventsPage = () => {
-  return <div>Upcoming Events Page</div>;
+  return <UpcomingEventsContent />;
 };
 
 export default UpcomingEventsPage;
