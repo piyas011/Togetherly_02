@@ -29,7 +29,6 @@ const ProfileDropdown = () => {
   const { data: session, isPending } = authClient.useSession();
 
   const user = session?.user;
-  console.log("ProfileDropdown user:", user); // Debugging line to check the user object
 
   // Logout Handler
   const handleLogout = async () => {

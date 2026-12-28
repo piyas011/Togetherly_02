@@ -1,4 +1,4 @@
-export interface EventsType {
+export interface Event {
   _id: string;
   category: string;
   date: string;

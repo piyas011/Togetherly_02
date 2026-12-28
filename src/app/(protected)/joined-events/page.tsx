@@ -6,6 +6,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Loader2, MapPin, Users } from "lucide-react";
 import { API_BASE_URL } from "@/lib/api";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 type Event = {
   _id: string;
@@ -28,6 +38,17 @@ const JoinedEvents = () => {
   const [loading, setLoading] = useState(false);
   const [leavingId, setLeavingId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [participantToLeave, setParticipantToLeave] =
+    useState<Participant | null>(null);
+
+  const openLeaveDialog = (participant: Participant) => {
+    if (!participant._id) {
+      setError("This registration is missing its ID, so it cannot be removed.");
+      return;
+    }
+    setError("");
+    setParticipantToLeave(participant);
+  };
 
   const fetchJoinedEvents = useCallback(async () => {
     const userId = session?.user?.id;
@@ -118,26 +139,25 @@ const JoinedEvents = () => {
     return () => controller.abort();
   }, [isPending, session?.user?.id]);
 
-  const leaveEvent = async (participant: Participant) => {
-    if (!participant._id) {
-      setError("This registration is missing its ID, so it cannot be removed.");
-      return;
-    }
-    const eventId = participant.event._id;
-    if (!window.confirm(`Leave “${participant.event.title}”?`)) return;
-    setLeavingId(eventId);
+  const leaveEvent = async () => {
+    if (!participantToLeave) return;
+
+    setLeavingId(participantToLeave.event._id);
     setError("");
+
     try {
       const response = await fetch(
-        `${API_BASE_URL}/participants/${participant._id}`,
+        `${API_BASE_URL}/participants/${participantToLeave._id}`,
         { method: "DELETE" },
       );
+
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
         throw new Error(
           result.message || result.error || "Could not leave this event.",
         );
       }
+
       await fetchJoinedEvents();
     } catch (leaveError) {
       setError(
@@ -147,6 +167,7 @@ const JoinedEvents = () => {
       );
     } finally {
       setLeavingId(null);
+      setParticipantToLeave(null); // dialog bondho
     }
   };
 
@@ -312,7 +333,7 @@ const JoinedEvents = () => {
                     <button
                       type="button"
                       disabled={leavingId === event._id}
-                      onClick={() => void leaveEvent(participant)}
+                      onClick={() => openLeaveDialog(participant)}
                       className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 dark:text-red-400 dark:hover:bg-red-950/40"
                     >
                       {leavingId === event._id && (
@@ -324,6 +345,39 @@ const JoinedEvents = () => {
                 </article>
               );
             })}
+            <AlertDialog
+              open={participantToLeave !== null}
+              onOpenChange={(open) => {
+                if (!open && !leavingId) setParticipantToLeave(null);
+              }}
+            >
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>
+                    Leave “{participantToLeave?.event.title}”?
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    You will be removed from this event.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+
+                <AlertDialogFooter>
+                  <AlertDialogCancel disabled={!!leavingId}>
+                    Cancel
+                  </AlertDialogCancel>
+                  <AlertDialogAction
+                    disabled={!!leavingId}
+                    onClick={(e) => {
+                      e.preventDefault(); // request sesh na howa porjonto khola thakbe
+                      leaveEvent();
+                    }}
+                    className="bg-red-600 text-white hover:bg-red-700"
+                  >
+                    {leavingId ? "Leaving..." : "Leave"}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         )}
       </div>
