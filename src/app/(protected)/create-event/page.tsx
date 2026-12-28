@@ -344,6 +344,9 @@ export default function CreateEventPage() {
 
       const result = await res.json();
       console.log("API Response:", result);
+      setForm(INITIAL_FORM);
+      setImagePreview("");
+      if (fileInputRef.current) fileInputRef.current.value = "";
       setMessage("Event created successfully.");
       userRouter.push("/upcoming-events");
       userRouter.refresh(); // notun event list dekhanor jonno page refresh
