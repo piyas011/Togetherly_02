@@ -66,7 +66,8 @@ export default function EventCard({ event }: eventProps) {
 
       <div className="flex items-center justify-between gap-3 border-t border-gray-100 p-5 pt-4 dark:border-gray-700 sm:px-6">
         <Link
-          href={`/users/${event.organizerId}`}
+          // href={`/users/${event.organizerId}`}
+          href={`#`}
           aria-label={`View ${event.organizer}'s profile`}
           className="flex min-w-0 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#228B45] dark:focus-visible:ring-[#22A052]"
         >

@@ -4,7 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import { useSession } from "@/lib/auth-client";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Loader2, MapPin, Users } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarDays,
+  Loader2,
+  LogIn,
+  MapPin,
+  Users,
+} from "lucide-react";
 import { API_BASE_URL } from "@/lib/api";
 import {
   AlertDialog,
@@ -179,8 +186,36 @@ const JoinedEvents = () => {
     );
   if (!session?.user?.id)
     return (
-      <main className="mx-auto max-w-7xl px-4 py-16 text-center text-gray-600">
-        Please log in to see your joined events.
+      <main className="flex min-h-[70vh] items-center justify-center bg-white px-4 py-16 dark:bg-[#111827]">
+        <div className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-8 text-center shadow-sm dark:border-[#374151] dark:bg-[#1F2937]">
+          <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-emerald-50 text-[#228B45] dark:bg-emerald-950/40 dark:text-[#22A052]">
+            <CalendarDays className="size-8" />
+          </div>
+
+          <h1 className="mt-5 text-2xl font-bold text-[#111827] dark:text-[#F9FAFB]">
+            Log in to see your events
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-[#6B7280] dark:text-[#9CA3AF]">
+            Your joined events are saved to your account. Log in to view and
+            manage them.
+          </p>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <Link
+              href="/login"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-[#228B45] px-6 text-sm font-bold text-white transition-colors hover:bg-[#176b34] dark:bg-[#22A052] dark:hover:bg-green-600"
+            >
+              <LogIn className="mr-2 size-4" />
+              Log in
+            </Link>
+            <Link
+              href="/upcoming-events"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-input bg-background px-6 text-sm font-medium transition-colors hover:bg-accent"
+            >
+              Browse events
+            </Link>
+          </div>
+        </div>
       </main>
     );
 
