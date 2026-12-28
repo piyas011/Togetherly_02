@@ -86,19 +86,23 @@ const JoinEventButton = ({
 
   const handleJoinEvent = async () => {
     if (joining || joined || isFull) return;
+
     setJoining(true);
     setError("");
+
     try {
-      // Check again immediately before creating the registration to avoid duplicate clicks or stale page state.
+      // Step 1: Check existing registration
       const joinedResponse = await fetch(
         `${API_BASE_URL}/joined-events/${user.id}`,
         { cache: "no-store" },
       );
-      if (!joinedResponse.ok)
-        throw new Error(
-          "Could not verify your registration. Please try again.",
-        );
+
+      if (!joinedResponse.ok) {
+        throw new Error("Could not verify your registration.");
+      }
+
       const registrations: unknown = await joinedResponse.json();
+
       const alreadyJoined =
         Array.isArray(registrations) &&
         registrations.some((record: Registration) => {
@@ -106,44 +110,76 @@ const JoinEventButton = ({
             typeof record.event === "string"
               ? record.event
               : (record.event?._id ?? record.event?.id);
+
           return registeredEventId === event._id;
         });
+
       if (alreadyJoined) {
         setJoined(true);
         return;
       }
 
-      const response = await fetch(`${API_BASE_URL}/participants`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user, event }),
+      // Step 2: Get latest event data
+      const getResponse = await fetch(`${API_BASE_URL}/events/${event._id}`, {
+        cache: "no-store",
       });
-      if (!response.ok) {
-        const result = await response.json().catch(() => ({}));
+
+      if (!getResponse.ok) {
+        throw new Error("Could not fetch event details.");
+      }
+
+      const latestEvent = await getResponse.json();
+
+      // Step 3: Increase participants by 1
+      const updatedEvent = {
+        ...latestEvent,
+        participants: Number(latestEvent.participants ?? 0) + 1,
+      };
+
+      // Step 4: Update event first
+      const updateResponse = await fetch(
+        `${API_BASE_URL}/events/${event._id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            participants: updatedEvent.participants,
+          }),
+        },
+      );
+
+      if (!updateResponse.ok) {
+        throw new Error("Could not update event participants.");
+      }
+
+      // Step 5: POST updated event
+      const postResponse = await fetch(`${API_BASE_URL}/participants`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          user,
+          event: updatedEvent,
+        }),
+      });
+
+      if (!postResponse.ok) {
+        const result = await postResponse.json().catch(() => ({}));
+
         throw new Error(
           result.message || result.error || "Could not join this event.",
         );
       }
 
+      // Step 6: Success
       setJoined(true);
-      // Keep the event's displayed total in sync after the registration succeeds.
-      const countResponse = await fetch(`${API_BASE_URL}/events/${event._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          participants: Number(event.participants) + 1,
-        }),
-      });
-      if (!countResponse.ok)
-        setError(
-          "You joined successfully, but the participant total could not be refreshed.",
-        );
       router.refresh();
-    } catch (joinError) {
+    } catch (error) {
       setError(
-        joinError instanceof Error
-          ? joinError.message
-          : "Could not join this event.",
+        error instanceof Error ? error.message : "Could not join this event.",
       );
     } finally {
       setJoining(false);
