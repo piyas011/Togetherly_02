@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import ManageEventsList from "@/components/events/ManageEventsList";
 import { API_BASE_URL } from "@/lib/api";
+import { Event } from "@/types/event";
 
 const ManageEventContent = async () => {
   const session = await auth.api.getSession({ headers: await headers() });

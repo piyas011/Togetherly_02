@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
-import { EventsType } from "@/types/event";
+import { Event } from "@/types/event";
 
 interface eventProps {
-  event: EventsType;
+  event: Event;
 }
 
 export default function EventCard({ event }: eventProps) {

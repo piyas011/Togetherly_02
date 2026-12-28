@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { CalendarDays } from "lucide-react";
 import EventCard from "@/components/home/EventCard";
 import { API_BASE_URL } from "@/lib/api";
-import { EventsType } from "@/types/event";
+import { Event } from "@/types/event";
 
 export const metadata: Metadata = {
   title: "Upcoming Events",
@@ -18,7 +18,7 @@ const UpcomingEventsContent = async () => {
     throw new Error("Failed to fetch events");
   }
 
-  const events: EventsType[] = await res.json();
+  const events: Event[] = await res.json();
 
   // Only show upcoming events
   const upcomingEvents = events
