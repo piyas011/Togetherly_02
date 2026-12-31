@@ -4,34 +4,33 @@ import { CalendarDays } from "lucide-react";
 import EventCard from "@/components/home/EventCard";
 import { API_BASE_URL } from "@/lib/api";
 import { Event } from "@/types/event";
-import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 export const metadata: Metadata = {
   title: "Upcoming Events",
 };
 
 const UpcomingEventsContent = async () => {
-  const token = await getTokenFromServer();
-  const res = await fetch(`${API_BASE_URL}/events`, {
-    headers: {
-      authorization: `Bearer ${token}`,
-    },
-    cache: "no-store",
-  });
+  let upcomingEvents: Event[] = [];
 
-  if (!res.ok) {
-    throw new Error("Failed to fetch events");
+  try {
+    const res = await fetch(`${API_BASE_URL}/events`, {
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      throw new Error(`Failed to fetch events (Status: ${res.status})`);
+    }
+
+    const events: Event[] = await res.json();
+    const today = new Date().toISOString().slice(0, 10);
+
+    // Only show upcoming events
+    upcomingEvents = events
+      .filter((event) => event.date.slice(0, 10) >= today)
+      .sort((a, b) => a.date.localeCompare(b.date));
+  } catch (error) {
+    console.error("Error fetching upcoming events:", error);
   }
-
-  const events: Event[] = await res.json();
-
-  // Only show upcoming events
-  const upcomingEvents = events
-    .filter((event) => {
-      const today = new Date().toISOString().slice(0, 10);
-      return event.date.slice(0, 10) >= today;
-    })
-    .sort((a, b) => a.date.localeCompare(b.date));
   return (
     <section className="min-h-screen bg-gray-50 px-4 py-12 dark:bg-[#111827] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
