@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { notFound, unstable_rethrow } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -43,26 +42,6 @@ interface EventDetailsPageProps {
   params: Promise<EventDetailsParams>;
 }
 
-type EventRecord = Record<string, unknown>;
-
-function isEventRecord(value: unknown): value is EventRecord {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function unwrapEvent(payload: unknown): EventRecord | null {
-  let value: unknown = payload;
-
-  for (let depth = 0; depth < 3; depth += 1) {
-    if (!isEventRecord(value)) return null;
-    if (typeof value.date === "string") return value;
-    if ("event" in value) value = value.event;
-    else if ("data" in value) value = value.data;
-    else return null;
-  }
-
-  return isEventRecord(value) && typeof value.date === "string" ? value : null;
-}
-
 interface Event {
   _id: string;
   image: string;
@@ -91,30 +70,7 @@ async function EventDetailsContent({ params }: EventDetailsPageProps) {
       authorization: `Bearer ${token}`,
     },
   });
-  if (!res.ok) notFound();
-
-  let payload: unknown;
-  try {
-    payload = await res.json();
-  } catch (error) {
-    unstable_rethrow(error);
-    notFound();
-  }
-
-  const eventData = unwrapEvent(payload);
-  if (
-    !eventData ||
-    typeof eventData.date !== "string" ||
-    !eventData.date.trim() ||
-    Number.isNaN(Date.parse(eventData.date))
-  ) {
-    notFound();
-  }
-
-  const event = {
-    ...eventData,
-    _id: typeof eventData._id === "string" ? eventData._id : id,
-  } as unknown as Event;
+  const event: Event = await res.json();
   const session = await auth.api.getSession({
     headers: await headers(),
   });

@@ -3,34 +3,7 @@ import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 
-const mongoUri = process.env.MONGODB_URI;
-if (!mongoUri) {
-  throw new Error("MONGODB_URI must be configured for Better Auth.");
-}
-
-const globalForMongo = globalThis as typeof globalThis & {
-  togetherlyMongoClient?: MongoClient;
-  togetherlyMongoConnectPromise?: Promise<MongoClient>;
-};
-
-const client =
-  globalForMongo.togetherlyMongoClient ??
-  (globalForMongo.togetherlyMongoClient = new MongoClient(mongoUri));
-export async function ensureMongoConnection(): Promise<void> {
-  const connectPromise =
-    globalForMongo.togetherlyMongoConnectPromise ??
-    (globalForMongo.togetherlyMongoConnectPromise = client.connect());
-
-  try {
-    await connectPromise;
-  } catch (error) {
-    if (globalForMongo.togetherlyMongoConnectPromise === connectPromise) {
-      globalForMongo.togetherlyMongoConnectPromise = undefined;
-    }
-    throw error;
-  }
-}
-
+const client = new MongoClient(process.env.MONGODB_URI as string);
 const db = client.db("Togetherly_02");
 
 export const auth = betterAuth({
