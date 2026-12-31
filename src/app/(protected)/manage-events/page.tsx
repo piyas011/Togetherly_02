@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { CalendarDays } from "lucide-react";
-import { auth } from "@/lib/auth";
+import { auth, ensureMongoConnection } from "@/lib/auth";
 import { headers } from "next/headers";
 import ManageEventsList from "@/components/events/ManageEventsList";
 import { API_BASE_URL } from "@/lib/api";
@@ -8,6 +8,7 @@ import { Event } from "@/types/event";
 import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 const ManageEventContent = async () => {
+  await ensureMongoConnection();
   const session = await auth.api.getSession({ headers: await headers() });
   const userId = session?.user.id;
   const token = await getTokenFromServer();

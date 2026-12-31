@@ -1,7 +1,8 @@
 import { headers } from "next/headers";
-import { auth } from "./auth";
+import { auth, ensureMongoConnection } from "./auth";
 
 export const getTokenFromServer = async () => {
+  await ensureMongoConnection();
   const jwtToken = await auth.api.getToken({
     headers: await headers(),
   });

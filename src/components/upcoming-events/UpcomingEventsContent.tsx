@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 
 import { CalendarDays } from "lucide-react";
 import EventCard from "@/components/home/EventCard";
@@ -21,22 +22,22 @@ const UpcomingEventsContent = async () => {
       throw new Error(`Failed to fetch events (Status: ${res.status})`);
     }
 
-    const events: Event[] = await res.json();
+    const payload: unknown = await res.json();
+    const events = extractEvents(payload);
     const today = new Date().toISOString().slice(0, 10);
 
     // Only show upcoming events
     upcomingEvents = events
+      .filter(
+        (event): event is Event =>
+          typeof event.date === "string" &&
+          event.date.trim().length > 0 &&
+          !Number.isNaN(Date.parse(event.date)),
+      )
       .filter((event) => event.date.slice(0, 10) >= today)
       .sort((a, b) => a.date.localeCompare(b.date));
   } catch (error) {
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "digest" in error &&
-      error.digest === "HANGING_PROMISE_REJECTION"
-    ) {
-      throw error;
-    }
+    unstable_rethrow(error);
     console.error("Error fetching upcoming events:", error);
   }
 
@@ -90,5 +91,27 @@ const UpcomingEventsContent = async () => {
     </section>
   );
 };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function extractEvents(payload: unknown): Event[] {
+  let value: unknown = payload;
+
+  for (let depth = 0; depth < 3; depth += 1) {
+    if (Array.isArray(value)) {
+      return value.filter(isRecord) as unknown as Event[];
+    }
+    if (!isRecord(value)) return [];
+    if ("events" in value) value = value.events;
+    else if ("data" in value) value = value.data;
+    else return [];
+  }
+
+  return Array.isArray(value)
+    ? (value.filter(isRecord) as unknown as Event[])
+    : [];
+}
 
 export default UpcomingEventsContent;
