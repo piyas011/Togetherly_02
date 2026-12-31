@@ -2,15 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { API_BASE_URL } from "@/lib/api";
-import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 export default async function EventGallery() {
-  const token = await getTokenFromServer();
-  const res = await fetch(`${API_BASE_URL}/events`, {
-    headers: {
-      authorization: `Bearer ${token}`,
-    },
-  });
+  const res = await fetch(`${API_BASE_URL}/events?limit=10`, {});
   const events = await res.json();
   const galleryEvents = [...events]
     .sort((a, b) => b.date.localeCompare(a.date))
