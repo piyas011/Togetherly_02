@@ -32,6 +32,7 @@ import { API_BASE_URL } from "@/lib/api";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import JoinEventButton from "@/components/upcoming-events/JoinEventButton";
+import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 interface EventDetailsParams {
   id: string;
@@ -63,9 +64,10 @@ export const metadata: Metadata = {
 
 async function EventDetailsContent({ params }: EventDetailsPageProps) {
   const { id }: EventDetailsParams = await params;
+  const token = await getTokenFromServer();
   const res: Response = await fetch(`${API_BASE_URL}/events/${id}`, {
     headers: {
-      authorization: "user log in",
+      authorization: `Bearer ${token}`,
     },
   });
   const event: Event = await res.json();

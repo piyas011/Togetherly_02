@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "../ui/button";
 import { useRouter } from "next/navigation";
 import { API_BASE_URL } from "@/lib/api";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 interface Event {
   _id: string;
@@ -51,9 +52,15 @@ const JoinEventButton = ({
     let active = true;
     const checkRegistration = async () => {
       try {
+        const token = await getTokenFromClient();
         const response = await fetch(
           `${API_BASE_URL}/joined-events/${user.id}`,
-          { cache: "no-store" },
+          {
+            headers: {
+              authorization: `Bearer ${token}`,
+            },
+            cache: "no-store",
+          },
         );
         if (!response.ok) throw new Error("Could not check your registration.");
         const registrations: unknown = await response.json();
@@ -92,9 +99,15 @@ const JoinEventButton = ({
 
     try {
       // Step 1: Check existing registration
+      const token = getTokenFromClient();
       const joinedResponse = await fetch(
         `${API_BASE_URL}/joined-events/${user.id}`,
-        { cache: "no-store" },
+        {
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
+          cache: "no-store",
+        },
       );
 
       if (!joinedResponse.ok) {
@@ -120,7 +133,11 @@ const JoinEventButton = ({
       }
 
       // Step 2: Get latest event data
+
       const getResponse = await fetch(`${API_BASE_URL}/events/${event._id}`, {
+        headers: {
+          authorization: `Bearer ${token}`,
+        },
         cache: "no-store",
       });
 
@@ -137,13 +154,16 @@ const JoinEventButton = ({
       };
 
       // Step 4: Update event first
+      // const token = await getTokenFromClient();
       const updateResponse = await fetch(
         `${API_BASE_URL}/events/${event._id}`,
         {
-          method: "PATCH",
           headers: {
+            authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
+          method: "PATCH",
+
           body: JSON.stringify({
             participants: updatedEvent.participants,
           }),
@@ -158,6 +178,7 @@ const JoinEventButton = ({
       const postResponse = await fetch(`${API_BASE_URL}/participants`, {
         method: "POST",
         headers: {
+          authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({

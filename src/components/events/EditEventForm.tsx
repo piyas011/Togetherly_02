@@ -28,6 +28,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Event } from "@/types/event";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 const categories = [
   "Environment",
@@ -89,10 +90,15 @@ export default function EditEventForm({ event }: { event: Event }) {
     };
 
     try {
+      const token = await getTokenFromClient();
       setLoading(true);
       const res = await fetch(`${API_BASE_URL}/events/${event._id}`, {
+        headers: {
+          authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+
         body: JSON.stringify(updatedEvent),
       });
 

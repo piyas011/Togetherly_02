@@ -25,6 +25,7 @@ import {
   Users,
 } from "lucide-react";
 import { Event } from "@/types/event";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 export default function ManageEventsList({ events }: { events: Event[] }) {
   const router = useRouter();
@@ -39,9 +40,15 @@ export default function ManageEventsList({ events }: { events: Event[] }) {
     setDeletingId(eventToDelete._id);
 
     try {
+      const token = await getTokenFromClient();
       const response = await fetch(
         `${API_BASE_URL}/events/${eventToDelete._id}`,
-        { method: "DELETE" },
+        {
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
+          method: "DELETE",
+        },
       );
 
       if (!response.ok) {

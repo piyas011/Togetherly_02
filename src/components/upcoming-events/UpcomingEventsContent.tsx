@@ -4,13 +4,18 @@ import { CalendarDays } from "lucide-react";
 import EventCard from "@/components/home/EventCard";
 import { API_BASE_URL } from "@/lib/api";
 import { Event } from "@/types/event";
+import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 export const metadata: Metadata = {
   title: "Upcoming Events",
 };
 
 const UpcomingEventsContent = async () => {
+  const token = await getTokenFromServer();
   const res = await fetch(`${API_BASE_URL}/events`, {
+    headers: {
+      authorization: `Bearer ${token}`,
+    },
     cache: "no-store",
   });
 

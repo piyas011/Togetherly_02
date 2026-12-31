@@ -5,15 +5,20 @@ import { headers } from "next/headers";
 import ManageEventsList from "@/components/events/ManageEventsList";
 import { API_BASE_URL } from "@/lib/api";
 import { Event } from "@/types/event";
+import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 const ManageEventContent = async () => {
   const session = await auth.api.getSession({ headers: await headers() });
   const userId = session?.user.id;
+  const token = await getTokenFromServer();
 
   let events: Event[] = [];
   if (userId) {
     try {
       const res = await fetch(`${API_BASE_URL}/my-events/${userId}`, {
+        headers: {
+          authorization: `Bearer ${token}`,
+        },
         cache: "no-store",
       });
       if (res.ok) {

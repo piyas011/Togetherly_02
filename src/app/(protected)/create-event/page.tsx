@@ -42,6 +42,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { API_BASE_URL } from "@/lib/api";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 /* ---------- Constants: component-er baire, karon egulo kokhono bodlay na ---------- */
 
@@ -305,6 +307,7 @@ export default function CreateEventPage() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); // page reload atkay
+    const token = await getTokenFromClient();
     if (submissionStarted.current) return;
 
     setMessage("");
@@ -329,10 +332,11 @@ export default function CreateEventPage() {
 
     try {
       // server-e data pathano hocche
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`, {
+      const res = await fetch(`${API_BASE_URL}/events`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(submittedForm),
       });

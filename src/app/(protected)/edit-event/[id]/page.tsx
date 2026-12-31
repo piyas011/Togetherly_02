@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { API_BASE_URL } from "@/lib/api";
 import EditEventForm from "@/components/events/EditEventForm";
 import { Event } from "@/types/event";
+import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 async function EditEventContent({
   params,
@@ -14,7 +15,11 @@ async function EditEventContent({
   let event: Event;
 
   try {
+    const token = await getTokenFromServer();
     const response = await fetch(`${API_BASE_URL}/events/${id}`, {
+      headers: {
+        authorization: `Bearer ${token}`,
+      },
       cache: "no-store",
     });
     if (!response.ok) notFound();
