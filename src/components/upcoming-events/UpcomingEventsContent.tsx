@@ -29,8 +29,17 @@ const UpcomingEventsContent = async () => {
       .filter((event) => event.date.slice(0, 10) >= today)
       .sort((a, b) => a.date.localeCompare(b.date));
   } catch (error) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "digest" in error &&
+      error.digest === "HANGING_PROMISE_REJECTION"
+    ) {
+      throw error;
+    }
     console.error("Error fetching upcoming events:", error);
   }
+
   return (
     <section className="min-h-screen bg-gray-50 px-4 py-12 dark:bg-[#111827] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
