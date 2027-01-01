@@ -82,10 +82,13 @@ async function EventDetailsContent({ params }: EventDetailsPageProps) {
     .map((name: string) => name[0])
     .join("")
     .toUpperCase();
-  const eventDate = new Date(`${event.date.slice(0, 10)}T00:00:00.000Z`);
-  const formattedDate = Number.isNaN(eventDate.getTime())
+
+  const eventDate = event.date
+    ? new Date(`${event.date.slice(0, 10)}T00:00:00.000Z`)
+    : null;
+  const formattedDate = Number.isNaN(eventDate?.getTime())
     ? "Date to be announced"
-    : eventDate.toLocaleDateString("en-US", {
+    : eventDate?.toLocaleDateString("en-US", {
         year: "numeric",
         month: "long",
         day: "numeric",
