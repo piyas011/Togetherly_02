@@ -98,8 +98,7 @@ const JoinEventButton = ({
     setError("");
 
     try {
-      // Step 1: Check existing registration
-      const token = getTokenFromClient();
+      const token = await getTokenFromClient();
       const joinedResponse = await fetch(
         `${API_BASE_URL}/joined-events/${user.id}`,
         {
@@ -133,7 +132,6 @@ const JoinEventButton = ({
       }
 
       // Step 2: Get latest event data
-
       const getResponse = await fetch(`${API_BASE_URL}/events/${event._id}`, {
         headers: {
           authorization: `Bearer ${token}`,
@@ -153,17 +151,15 @@ const JoinEventButton = ({
         participants: Number(latestEvent.participants ?? 0) + 1,
       };
 
-      // Step 4: Update event first
-      // const token = await getTokenFromClient();
+      // Step 4: Update event participants
       const updateResponse = await fetch(
         `${API_BASE_URL}/events/${event._id}`,
         {
+          method: "PATCH",
           headers: {
             authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
-          method: "PATCH",
-
           body: JSON.stringify({
             participants: updatedEvent.participants,
           }),
@@ -174,7 +170,7 @@ const JoinEventButton = ({
         throw new Error("Could not update event participants.");
       }
 
-      // Step 5: POST updated event
+      // Step 5: Register participant
       const postResponse = await fetch(`${API_BASE_URL}/participants`, {
         method: "POST",
         headers: {

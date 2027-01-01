@@ -23,6 +23,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { getTokenFromClient } from "@/lib/getTokenFromClient";
 
 type Event = {
   _id: string;
@@ -63,7 +64,11 @@ const JoinedEvents = () => {
     setLoading(true);
     setError("");
     try {
+      const token = await getTokenFromClient();
       const response = await fetch(`${API_BASE_URL}/joined-events/${userId}`, {
+        headers: {
+          authorization: `Bearer ${token}`,
+        },
         cache: "no-store",
       });
       if (!response.ok) throw new Error("Could not load your joined events.");
@@ -103,9 +108,13 @@ const JoinedEvents = () => {
     const controller = new AbortController();
     void (async () => {
       try {
+        const token = await getTokenFromClient();
         const response = await fetch(
           `${API_BASE_URL}/joined-events/${session.user.id}`,
           {
+            headers: {
+              authorization: `Bearer ${token}`,
+            },
             cache: "no-store",
             signal: controller.signal,
           },
@@ -153,9 +162,15 @@ const JoinedEvents = () => {
     setError("");
 
     try {
+      const token = await getTokenFromClient();
       const response = await fetch(
         `${API_BASE_URL}/participants/${participantToLeave._id}`,
-        { method: "DELETE" },
+        {
+          headers: {
+            authorization: `Bearer ${token}`,
+          },
+          method: "DELETE",
+        },
       );
 
       if (!response.ok) {
