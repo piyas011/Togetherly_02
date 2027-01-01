@@ -296,7 +296,8 @@ async function EventDetailsContent({ params }: EventDetailsPageProps) {
                   </div>
 
                   <Link
-                    href={`/users/${event.organizerId}`}
+                    href={`#`}
+                    // href={`/users/${event.organizerId}`}
                     className="inline-flex h-10 items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-[#1F2937] dark:text-white dark:hover:bg-gray-700"
                   >
                     View Profile
