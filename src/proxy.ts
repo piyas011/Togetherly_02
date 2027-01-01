@@ -1,18 +1,17 @@
 import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 // This function can be marked `async` if using `await` inside
 export async function proxy(request: NextRequest) {
   const session = await auth.api.getSession({
-    headers: await headers(), // you need to pass the headers object.
+    headers: request.headers,
   });
   const user = session?.user;
   if (!user) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
-  console.log(user);
+  return NextResponse.next();
 }
 
 // Alternatively, you can use a default export:
@@ -24,6 +23,5 @@ export const config = {
     "/edit-event",
     "/joined-events",
     "/manage-events",
-    "/upcoming-events/:path",
   ],
 };

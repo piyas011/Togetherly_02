@@ -1,14 +1,18 @@
 import { betterAuth } from "better-auth";
-import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
+import { mongoClient, mongoDb } from "@/lib/mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
-const db = client.db("Togetherly_02");
+const secret = process.env.BETTER_AUTH_SECRET;
+if (!secret) {
+  throw new Error("BETTER_AUTH_SECRET must be configured on the server.");
+}
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db, {
-    client,
+  baseURL: process.env.BETTER_AUTH_URL,
+  secret,
+  database: mongodbAdapter(mongoDb, {
+    client: mongoClient,
   }),
   emailAndPassword: {
     enabled: true,
@@ -35,5 +39,4 @@ export const auth = betterAuth({
       clientSecret: process.env.GITHUB_CLIENT_SECRET as string,
     },
   },
-  //...
 });

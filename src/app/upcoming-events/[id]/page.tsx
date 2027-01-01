@@ -31,8 +31,8 @@ import { Separator } from "@/components/ui/separator";
 import { API_BASE_URL } from "@/lib/api";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import JoinEventButton from "@/components/upcoming-events/JoinEventButton";
-import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 interface EventDetailsParams {
   id: string;
@@ -64,13 +64,20 @@ export const metadata: Metadata = {
 
 async function EventDetailsContent({ params }: EventDetailsPageProps) {
   const { id }: EventDetailsParams = await params;
-  const token = await getTokenFromServer();
-  const res: Response = await fetch(`${API_BASE_URL}/events/${id}`, {
-    headers: {
-      authorization: `Bearer ${token}`,
+  const res: Response = await fetch(
+    `${API_BASE_URL}/events/${encodeURIComponent(id)}`,
+    {
+      cache: "no-store",
     },
-  });
-  const event: Event = await res.json();
+  );
+  if (res.status === 404) notFound();
+  if (!res.ok) {
+    throw new Error(`Failed to load event details (status ${res.status}).`);
+  }
+  const event = (await res.json()) as Event;
+  if (!event || typeof event !== "object" || !event.title) {
+    notFound();
+  }
   const session = await auth.api.getSession({
     headers: await headers(),
   });
